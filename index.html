@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+<meta charset="UTF-8">
+<title>Valentine Letter 💌</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Kanit",sans-serif;
+    background:linear-gradient(135deg,#ff4d88,#ff85a2,#ffc2d1);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#6a0dad; /* 💜 ฟ้อนต์ม่วง */
+    overflow:hidden;
+}
+
+/* การ์ด */
+.card{
+    background:rgba(255,255,255,0.25);
+    padding:40px;
+    border-radius:40px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    max-width:420px;
+    position:relative;
+    z-index:2;
+}
+
+/* หัวข้อ */
+h1{
+    color:#8000ff;
+    text-shadow:0 2px 8px rgba(255,255,255,0.7);
+}
+
+/* รูป */
+img.mainImg{
+    width:100%;
+    border-radius:25px;
+    margin-top:20px;
+    display:none;
+}
+
+/* วิดีโอ */
+video{
+    width:100%;
+    border-radius:25px;
+    margin-top:20px;
+    display:none;
+}
+
+/* ปุ่ม */
+button{
+    margin-top:15px;
+    padding:12px 28px;
+    border:none;
+    border-radius:999px;
+    background:#ff1f66;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:.3s;
+}
+button:hover{
+    transform:scale(1.05);
+    background:#ff0055;
+}
+
+/* 🌸 กล่องคำถามโค้ง */
+.quiz{
+    display:none;
+    margin-top:25px;
+    background:rgba(255,255,255,0.35);
+    padding:25px;
+    border-radius:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    backdrop-filter:blur(10px);
+}
+
+/* ตัวหนังสือคำถาม */
+.quiz p{
+    color:#7b2cbf;
+    font-weight:bold;
+}
+
+/* input + select */
+select,input{
+    margin:8px 5px;
+    padding:10px 14px;
+    border-radius:999px;
+    border:none;
+    text-align:center;
+    background:#fff;
+    color:#7209b7;
+    font-weight:bold;
+    box-shadow:0 5px 12px rgba(0,0,0,0.15);
+    outline:none;
+}
+
+/* ข้อความรัก */
+#loveText{
+    display:none;
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.7;
+    background:rgba(255,255,255,0.3);
+    padding:20px;
+    border-radius:25px;
+    color:#5a189a;
+    font-weight:bold;
+}
+
+/* ไอค่อนลอย */
+.floating{
+    position:fixed;
+    animation:floatUp linear forwards;
+    z-index:1;
+    filter:drop-shadow(0 0 8px rgba(255,255,255,0.8));
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh) scale(.5);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh) scale(1.4);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Happy Valentine </h1>
+<p>มีจดหมายจะให้หมูนิ่ม </p>
+
+<button id="openBtn" onclick="openQuiz()">กดรับจดหมายหน่อยค้าบนิ่ม</button>
+
+<div class="quiz" id="quizBox">
+
+<p>ตอบคำถามก่อนนะนิ่ม </p>
+
+<p>1. วันครบรอบของนิ่มกับอ้วนวันไย !!!</p>
+<select id="day1"></select>
+<select id="month1"></select>
+<select id="year1"></select>
+
+<p>2.นิ่มรักอ้วนเเค่ไหนง่าาา</p>
+<input id="q3">
+
+<br>
+<button onclick="checkAnswer()">ยืนยันคำตอบหน่อยนิ่มว่าเป็นความจริง เเงง</button>
+
+</div>
+
+<!-- รูป -->
+<img id="loveImg" class="mainImg" src="">
+
+<!-- วิดีโอ -->
+<video id="loveVideo" loop>
+<source src="Bf.mp4" type="video/mp4">
+</video>
+
+<!-- ข้อความ -->
+<div id="loveText">
+Valentine’s Day this year,<br>
+we might not have a big bouquet of flowers,<br>
+nor many fancy sweet words.<br><br>
+
+But what I want you to know is…<br>
+My love is choosing you every single day,<br>
+even on the days when I’m not perfect.<br><br>
+
+Thank you for staying by my side,<br>
+on the days I smile so easily,<br>
+and also on the days I’m at my worst.<br><br>
+
+</div>
+
+</div>
+
+<!-- เพลง -->
+<audio id="bgMusic" autoplay loop>
+<source src="Pp.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* เพลง */
+window.onload=function(){
+bgMusic.play().catch(()=>{
+document.body.addEventListener("click",()=>{
+bgMusic.play();
+},{once:true});
+});
+};
+
+/* dropdown */
+for(let i=1;i<=31;i++){day1.innerHTML+=`<option>${i}</option>`;}
+for(let i=1;i<=12;i++){month1.innerHTML+=`<option>${i}</option>`;}
+for(let i=2560;i<=2570;i++){year1.innerHTML+=`<option>${i}</option>`;}
+
+/* เปิดคำถาม */
+function openQuiz(){
+quizBox.style.display="block";
+openBtn.style.display="none";
+}
+
+/* ตรวจคำตอบ */
+function checkAnswer(){
+if(day1.value=="12" && month1.value=="7" && year1.value=="2565"){
+showLetter();
+}else{
+alert("ยังตอบไม่ถูกน้า");
+}
+}
+
+/* แสดงผล */
+function showLetter(){
+
+quizBox.style.display="none";
+
+document.querySelector("h1").innerHTML =
+'For You <img src="rose.gif" style="width:50px; vertical-align:middle;">';
+
+document.querySelector(".card p").style.display="none";
+
+loveImg.style.display="block";
+loveVideo.style.display="block";
+loveText.style.display="block";
+
+loveVideo.play();
+
+setInterval(createFloating,400);
+}
+
+/* ไอค่อนลอย */
+function createFloating(){
+
+let item=document.createElement("div");
+item.className="floating";
+
+let icons=[
+"💖","💗","💘","💝",
+"🌸","💐","🧸","✨"
+];
+
+item.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+
+item.style.left=Math.random()*100+"vw";
+item.style.fontSize=(Math.random()*30+20)+"px";
+item.style.transform=`rotate(${Math.random()*360}deg)`;
+item.style.animationDuration=(Math.random()*4+4)+"s";
+
+document.body.appendChild(item);
+
+setTimeout(()=>{item.remove();},8000);
+}
+</script>
+
+</body>
+</html>
